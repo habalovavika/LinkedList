@@ -1,5 +1,3 @@
-using System;
-
 namespace Program
 {
     /// <summary>
@@ -27,7 +25,7 @@ namespace Program
             }
         }
 
-        private Node? head;
+        private Node? _head;
 
         /// <summary>
         /// Добавить элемент в конец списка.
@@ -36,7 +34,21 @@ namespace Program
         /// </summary>
         public void Add(T item)
         {
-            throw new NotImplementedException("implement me");
+            var newNode = new Node(item);
+            var isEmptyLinkedList = _head == null;
+            if (isEmptyLinkedList)
+            {
+                _head = newNode;
+            }
+            else
+            {
+                var current = _head;
+                while (current?.Next != null)
+                {
+                    current = current.Next;
+                }
+                current!.Next = newNode;
+            }
         }
 
         /// <summary>
@@ -46,7 +58,26 @@ namespace Program
         /// </summary>
         public bool Remove(T item)
         {
-            throw new NotImplementedException("implement me");
+            if (_head == null)
+                return false;
+
+            if (_head.Value?.Equals(item) == true)
+            {
+                _head = _head.Next;
+                return true;
+            }
+
+            var current = _head;
+            while (current.Next != null)
+            {
+                if (current.Next.Value?.Equals(item) == true)
+                {
+                    current.Next = current.Next.Next;
+                    return true;
+                }
+                current = current.Next;
+            }
+            return false;
         }
 
         /// <summary>
@@ -56,7 +87,18 @@ namespace Program
         /// </summary>
         public T Get(int index)
         {
-            throw new NotImplementedException("implement me");
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+
+            var current = _head;
+            var currentIndex = 0;
+            while (current != null)
+            {
+                if (currentIndex == index)
+                    return current.Value;
+                current = current.Next;
+                currentIndex++;
+            }
+            throw new ArgumentOutOfRangeException(nameof(index));
         }
 
         /// <summary>
@@ -66,7 +108,14 @@ namespace Program
         /// </summary>
         public int Count()
         {
-            throw new NotImplementedException("implement me");
+            var count = 0;
+            var current = _head;
+            while (current != null)
+            {
+                count++;
+                current = current.Next;
+            }
+            return count;
         }
 
         /// <summary>
@@ -75,7 +124,7 @@ namespace Program
         /// </summary>
         public void Clear()
         {
-            throw new NotImplementedException("implement me");
+            _head = null;
         }
     }
 }
